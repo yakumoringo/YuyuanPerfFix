@@ -61,3 +61,7 @@ python tools/make_upload_vdf.py --check
 3. 在 SteamCMD 输出中看到 `Success. Updated item 3844738571` 后，再检查工坊页面的版本、封面、简介与可见性。仅有退出码不代表上传成功。
 
 > **Agent 禁区：** Agent 不得运行 `tools/upload_zh.bat`、`tools/upload_en.bat` 或 SteamCMD，不得上传或部署。上传只能由用户本人手动确认并执行。详见 [`AGENTS.md`](AGENTS.md) 与[上传说明](tools/README-上传说明.md)。
+
+## 许可
+
+本仓库采用 [MIT License](LICENSE) 许可。
