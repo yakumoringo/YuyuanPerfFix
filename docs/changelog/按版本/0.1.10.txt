@@ -1,0 +1,3 @@
+0.1.10 · 读档分段计时补齐（内部探针，无功能变化）
+
+- 新增 `OneSec`（EmporiumEntry 每秒分支）、`Amb`（环境降温）、`React`（温度反应）、`Val`（Validate 爆发帧）四段计时。

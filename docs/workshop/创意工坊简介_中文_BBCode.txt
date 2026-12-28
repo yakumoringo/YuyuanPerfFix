@@ -1,0 +1,63 @@
+[h1]芋圆性能修复补丁 v0.13.50[/h1]
+
+优化《深空当铺》原版的库存操作、店铺界面和液体结算，减少重复计算，并修复几处会影响正常营业的问题。不添加物品，不需要开新档。
+
+[h1]功能一览[/h1]
+
+[b]默认启用[/b]
+
+· [b]批量卖货和拖放少做重复工作[/b]：合并同一批操作里的物品校验、库存刷新和画布刷新。
+· [b]滚动库存时更快计算高度[/b]：按原版公式直接计算当前物品高度，不再每次复制并扫描整份物品清单。
+· [b]售后结算更快找到已卖出的物品[/b]：用索引查找目标物品，不再每次复制整份售出清单。
+· [b]商店界面不再反复刷新没变的内容[/b]：窗口尺寸没变就不重排，操作状态没变就不重复切换。
+· [b]悬停估值不再反复重算[/b]：短时间内复用同一个容器或农场的估值，物品状态或定价条件变化时重新计算。
+· [b]按键监听和标签查询少做重复工作[/b]：复用按键列表，并减少物品标签查询和液体容器判空时的临时分配。
+· [b]化学反馈只扫描一遍液体[/b]：一次收集判定所需数据，沿用原版的计算顺序和阈值。
+· [b]没有蒸发就不刷新液体界面[/b]：修复沸点反应在液体没变化时仍触发重算和重绘的问题。
+· [b]净水后按实际水质处理[/b]：修复净化成功后仍沿用旧水质和旧估价的问题。
+· [b]为营业按钮和水容器初始化加兜底[/b]：避免特定空引用导致营业按钮锁死或水容器初始化中断；批量操作期间新建的水容器也会立即校验，避免丢失液体特征。
+· [b]内存回收时间可调[/b]：默认给每帧的增量回收留出 6 毫秒，可按自己的机器调整。
+· [b]模组贴图省显存[/b]：分帧压缩符合条件的静态贴图并复用本地缓存，省的是显存，不是系统内存；估算 CPU 原始数据超过 96 MiB 的纹理跳过压缩，缓存超过 32 MiB 不写入或拒绝使用。
+· [b]读档时显示阶段和耗时[/b]：在游戏能刷新画面时显示进度；原版同步读档期间可能暂时不动，这项功能不会加快读档。
+
+[b]可选功能（默认关闭）[/b]
+
+· [b]长晨报分帧显示[/b]：记录较多时逐批生成晨报界面，不改晨报内容。
+· [b]主菜单先显示，再补跑资源回调[/b]：把部分启动工作移到首帧之后分批处理。
+· [b]返回主菜单时修复物品目录[/b]：在新场景重新登记目录，避免继续使用旧场景的目录实例。
+· [b]同一帧复用全店物品清单[/b]：同一入口重复取清单时复用结果，下一帧重新扫描。
+· [b]减少议价和输入检查的重复开销[/b]：可分别开启议价面板空闲降频、文本输入判定复用和物品校验空列表优化。
+· [b]购买物品放不下时尝试其他位置[/b]：自动搬运被拒收时，尝试其他可用容器，不销毁物品。
+· [b]合并催陈器的连续陈化写入[/b]：减少同一瓶酒的重复写入，不调整陈化规则。
+· [b]解除垂直同步限帧[/b]：方便对比实际出帧表现，但可能出现画面撕裂。
+· [b]无损压缩库存存档[/b]：缩小存档体积，同一内容未变时复用逐段内存缓存，减少重复压缩；如果已经用压缩模式存过档，[b]停用或卸载前先关闭压缩，再进游戏存一次档[/b]。
+· [b]只读排查库存存档异常[/b]：把解析失败的字段信息写进日志，不改写存档。
+
+建议先用默认设置。实际收益取决于存档规模、硬件和模组组合，不承诺固定帧率。
+
+[h1]反馈与致谢[/h1]
+
+遇到卡顿、贴图异常或读档问题，欢迎在评论区注明[b]游戏和补丁版本、发生在哪个界面、做了什么、能否复现[/b]；方便的话请附上模组列表和 Player.log。交流 QQ 群：[b]1137515575[/b]。
+
+感谢以下工坊模组的作者。这里列的是[b]实现参考、兼容对照和早期调研[/b]，不是订阅前置。
+
+[b]现版实现与兼容参考[/b]
+
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3831227725]深空当铺 · 更好的性能优化（Better Performance）[/url]：参考批量卖货和拖放时合并形状校验、库存刷新与画布刷新的做法。
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849151829]Save Optimizer[/url]：参考库存存档的 LOC1／LOC2 压缩格式与读写处理。
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3844377158]过夜卡顿优化（Sleep Lag Optimizer）[/url]：参考沸点反应空转问题的定位，以及净水后水质不同步的反馈。
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3847764407]箱子悬停优化 · 激进版[/url]：参考容器悬停估值的缓存思路。
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3841557483]已售物品优化：卖出东西不放在雷霆大包[/url]：参考已售物品的查找优化，芋圆只做索引，不提前清理已售物品。
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3848548049]LoadingScreens[/url]：参考读档界面判断店铺何时准备就绪的挂点。
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3841509159]深空当铺：领地与革命（Claims & Uprisings）[/url]：对照扩展模组的加载界面，让读档提示能继续显示「扩展模组准备中」。
+
+[b]早期调研与旧版适配[/b]
+
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3845317393]店铺流畅优化（Store Perf Tuner）[/url]：对照形状校验、库存批处理和店铺操作的重复计算。
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3832481577]Performance Fixes[/url]：对照读档校验、窗口开关和库存布局优化。
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3834552804]性能优化（Performance Optimizer）[/url]：对照拖放高亮、窗口处理和落位查找。
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3834616064]后期性能优化（Late Game Performance）[/url]：对照大库存下的框选、拖动和摆放查找。
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3834518042]Better Merchants[/url]：旧版自动进货目录缓存的适配对象。
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3833407098]深空当铺：可能是销赃职业扩展[/url]：旧版补给箱物品池优化的适配对象。
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3840873760]赃物热度显示（Stolen Heat Display）[/url]：旧版热度显示刷新降频的适配对象。
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3829415336]物品名称常显（Show Item Names）[/url]：旧版物品名称徽章刷新降频的适配对象。

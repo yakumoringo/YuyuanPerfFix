@@ -1,0 +1,12 @@
+0.1.0 · 首个发布版
+
+**改：不再申请任何权限**
+
+上一版为了写磁盘缓存申请了「文件访问（files）」权限。按游戏源码，2026-12-10 之后带这个权限的创意工坊模组必须进官方白名单才能加载，所以这一版把缓存的读写全部换成游戏自带的沙盒文件 API：
+
+- 缓存位置：`%USERPROFILE%\AppData\LocalLow\Questing Goose Studio\Probably Stolen\ModData\local_yuyuan_perf\autostock_cache.v2.txt`
+- 模组指纹改用游戏自己算的 `ModFingerprint.Combined`（对 manifest.xml 与每个声明的 dll 取哈希），比上一版的「文件大小 + 修改时间」更准
+
+结果：manifest 的 `<Capabilities />` 是空的，启用时不会出现权限提示，也不受 12-10 规则限制。
+
+**注意：升级后第一场会重建一次缓存（约 40~137 秒），属于正常现象。**

@@ -1,0 +1,46 @@
+source_relative_path,bytes,reason
+工坊上传脚本/YuyuanPerfFix/YuyuanPerfFix.dll,125440,与当前构建快照重复的载荷
+工坊上传脚本/YuyuanPerfFix/manifest.xml,16942,与当前构建快照重复的载荷
+工坊上传脚本/__pycache__/make_bbcode.cpython-314.pyc,8988,Python 字节码缓存
+工坊上传脚本/__pycache__/make_preview.cpython-314.pyc,10666,Python 字节码缓存
+工坊上传脚本/__pycache__/make_upload_vdf.cpython-314.pyc,16887,Python 字节码缓存
+工坊上传脚本/upload_en.vdf,8172,本机生成的 VDF，含绝对路径且不入库
+工坊上传脚本/upload_zh.vdf,7408,本机生成的 VDF，含绝对路径且不入库
+游戏日志记录/芋圆自测/2026年12月6日/GameLog_2026-12-06_19-48-30.txt,5261235,本机游戏日志，留在旧目录只读
+游戏日志记录/芋圆自测/2026年12月6日/GameLog_watchdog.txt,549407,本机游戏日志，留在旧目录只读
+游戏日志记录/芋圆自测/2026年12月6日/Player.log,7857264,本机游戏日志，留在旧目录只读
+游戏日志记录/芋圆自测/2026年12月6日/lancao.haruuri.log,225860,本机游戏日志，留在旧目录只读
+游戏日志记录/芋圆自测/2026年12月6日/mod-audit.log,561578,本机游戏日志，留在旧目录只读
+游戏日志记录/芋圆自测/2026年12月6日/mod-trust-list.json,31911,本机游戏日志，留在旧目录只读
+游戏日志记录/芋圆自测/2026年12月6日/说明.txt,110,本机游戏日志，留在旧目录只读
+源代码/bin/Debug/YuyuanPerfFix.deps.json,473,可重建构建输出；当前审核后的上传快照单独进 artifacts/current
+源代码/bin/Debug/YuyuanPerfFix.dll,96256,可重建构建输出；当前审核后的上传快照单独进 artifacts/current
+源代码/bin/Debug/YuyuanPerfFix.pdb,47096,可重建构建输出；当前审核后的上传快照单独进 artifacts/current
+源代码/bin/Release/YuyuanPerfFix.deps.json,473,可重建构建输出；当前审核后的上传快照单独进 artifacts/current
+源代码/bin/Release/YuyuanPerfFix.dll,125440,可重建构建输出；当前审核后的上传快照单独进 artifacts/current
+源代码/bin/Release/YuyuanPerfFix.pdb,49784,可重建构建输出；当前审核后的上传快照单独进 artifacts/current
+"源代码/obj/Debug/.NETStandard,Version=v2.1.AssemblyAttributes.cs",208,可重建 MSBuild 中间物
+源代码/obj/Debug/PerfDoctor.AssemblyInfo.cs,974,可重建 MSBuild 中间物
+源代码/obj/Debug/PerfDoctor.AssemblyInfoInputs.cache,66,可重建 MSBuild 中间物
+源代码/obj/Debug/PerfDoctor.GeneratedMSBuildEditorConfig.editorconfig,384,可重建 MSBuild 中间物
+源代码/obj/Debug/PerfDoctor.assets.cache,152,可重建 MSBuild 中间物
+源代码/obj/Debug/PerfDoctor.csproj.AssemblyReference.cache,61258,可重建 MSBuild 中间物
+源代码/obj/Debug/PerfDoctor.csproj.CoreCompileInputs.cache,66,可重建 MSBuild 中间物
+源代码/obj/Debug/PerfDoctor.csproj.FileListAbsolute.txt,856,可重建 MSBuild 中间物
+源代码/obj/Debug/YuyuanPerfFix.dll,96256,可重建 MSBuild 中间物
+源代码/obj/Debug/YuyuanPerfFix.pdb,47096,可重建 MSBuild 中间物
+源代码/obj/PerfDoctor.csproj.nuget.dgspec.json,2501,可重建 MSBuild 中间物
+源代码/obj/PerfDoctor.csproj.nuget.g.props,1135,可重建 MSBuild 中间物
+源代码/obj/PerfDoctor.csproj.nuget.g.targets,150,可重建 MSBuild 中间物
+"源代码/obj/Release/.NETStandard,Version=v2.1.AssemblyAttributes.cs",208,可重建 MSBuild 中间物
+源代码/obj/Release/PerfDoctor.AssemblyInfo.cs,976,可重建 MSBuild 中间物
+源代码/obj/Release/PerfDoctor.AssemblyInfoInputs.cache,66,可重建 MSBuild 中间物
+源代码/obj/Release/PerfDoctor.GeneratedMSBuildEditorConfig.editorconfig,416,可重建 MSBuild 中间物
+源代码/obj/Release/PerfDoctor.assets.cache,152,可重建 MSBuild 中间物
+源代码/obj/Release/PerfDoctor.csproj.AssemblyReference.cache,61339,可重建 MSBuild 中间物
+源代码/obj/Release/PerfDoctor.csproj.CoreCompileInputs.cache,66,可重建 MSBuild 中间物
+源代码/obj/Release/PerfDoctor.csproj.FileListAbsolute.txt,4364,可重建 MSBuild 中间物
+源代码/obj/Release/YuyuanPerfFix.dll,125440,可重建 MSBuild 中间物
+源代码/obj/Release/YuyuanPerfFix.pdb,49784,可重建 MSBuild 中间物
+源代码/obj/project.assets.json,2334,可重建 MSBuild 中间物
+源代码/obj/project.nuget.cache,366,可重建 MSBuild 中间物

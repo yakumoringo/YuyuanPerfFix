@@ -1,0 +1,63 @@
+[h1]Yuyuan's Performance Fix v0.13.50[/h1]
+
+A patch for Probably Stolen that cuts redundant work in inventory operations, the shop interface, and liquid simulation, and fixes a few bugs that can interrupt normal shop operations. It adds no items and works with existing saves.
+
+[h1]Features[/h1]
+
+[b]Enabled by default[/b]
+
+· [b]Less repeated work when selling or dragging items in bulk[/b]: Combines item validation, inventory updates, and canvas refreshes within each batch.
+· [b]Faster inventory scroll-height calculation[/b]: Computes the current item height directly from the base-game formula instead of copying and scanning the full item list each time.
+· [b]Faster lookup of sold items[/b]: Uses an index during sales settlement instead of copying the entire sold-items list each time.
+· [b]No redundant shop UI updates[/b]: Skips layout and control-state updates when the window size and control state have not changed.
+· [b]Cached hover valuations[/b]: Briefly reuses estimates for the same container or farm and recalculates when item state or pricing conditions change.
+· [b]Cheaper input and tag checks[/b]: Reuses key-binding lists and reduces temporary allocations when checking item tags or whether a liquid container is empty.
+· [b]One pass for chemical feedback[/b]: Collects the data in a single scan while keeping the base game's calculation order and thresholds.
+· [b]No liquid UI refresh when nothing evaporates[/b]: Fixes a boiling reaction that triggered recalculation and redraws even when the liquid had not changed.
+· [b]Correct water quality after purification[/b]: Fixes purified water retaining its old quality and valuation.
+· [b]Safeguards for opening the shop and initializing liquid containers[/b]: Prevents specific null-reference errors from locking the Open Shop button or interrupting liquid-container setup; newly created liquid containers are validated immediately during batch operations so they keep their liquid traits.
+· [b]Adjustable garbage-collection budget[/b]: Gives incremental garbage collection 6 ms per frame by default, with an adjustable setting for your system.
+· [b]Lower VRAM use for mod textures[/b]: Compresses eligible static textures across frames and reuses a local cache; this saves GPU memory, not system RAM. Textures estimated above 96 MiB of raw CPU data are skipped, and cache data over 32 MiB is not written or is rejected.
+· [b]Loading stage and elapsed time[/b]: Shows progress when the game can render; it may pause during synchronous loading and does not speed up loading itself.
+
+[b]Optional features (off by default)[/b]
+
+· [b]Build long morning reports across frames[/b]: Creates larger reports in batches without changing their contents.
+· [b]Show the main menu before running some asset callbacks[/b]: Defers part of the startup work until after the first frame.
+· [b]Repair the item catalog when returning to the main menu[/b]: Registers the catalog for the new scene instead of keeping the previous scene's instance.
+· [b]Reuse the shop-wide item list within a frame[/b]: Reuses repeated results from the same lookup and scans again on the next frame.
+· [b]Reduce redundant work in haggling, input, and item validation[/b]: Separate toggles slow idle haggling-panel refreshes, reuse text-input checks, and avoid allocating unused empty lists.
+· [b]Try another destination for purchases that do not fit[/b]: Checks other available containers after automatic delivery is rejected, without deleting the item.
+· [b]Batch consecutive aging updates[/b]: Reduces repeated writes for the same bottle without changing the aging rules.
+· [b]Turn off VSync[/b]: Makes it easier to compare frame rates, but may cause screen tearing.
+· [b]Lossless inventory save compression[/b]: Reduces save size and reuses a per-segment in-memory cache when unchanged content is saved again, reducing repeated compression; if you have saved with compression enabled, [b]turn it off and save again in-game before disabling or uninstalling the patch[/b].
+· [b]Read-only inventory save diagnostics[/b]: Logs fields that fail to parse without rewriting the save.
+
+Start with the default settings. Results depend on your save, hardware, and mod combination; no specific frame rate is guaranteed.
+
+[h1]Feedback and Credits[/h1]
+
+If you run into stutter, texture problems, or loading issues, please include [b]your game and patch versions, the screen you were on, what you did, and whether you can reproduce it[/b] in your comment. A mod list and Player.log are helpful if available. QQ group: [b]1137515575[/b].
+
+Thanks to the authors of the Workshop mods below. They are [b]implementation references, compatibility references, or part of earlier research[/b], not dependencies.
+
+[b]Current implementation and compatibility references[/b]
+
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3831227725]Probably Stolen: Better Performance[/url]: Reference for batching shape validation, inventory updates, and canvas refreshes during bulk selling and drag-and-drop.
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849151829]Save Optimizer[/url]: Reference for the LOC1/LOC2 inventory compression format and save/load handling.
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3844377158]Sleep Lag Optimizer[/url]: Reference for identifying no-op boiling reactions and reports of stale water quality after purification.
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3847764407]Container Hover Optimization (Aggressive)[/url]: Reference for caching container hover valuations.
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3841557483]Sold Item Optimization[/url]: Reference for sold-item lookups; this patch uses an index without cleaning out sold items early.
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3848548049]LoadingScreens[/url]: Reference for the loading-screen hook used to detect when the shop is ready.
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3841509159]Probably Stolen: Claims & Uprisings[/url]: Compatibility reference for keeping the loading status visible while the expansion prepares.
+
+[b]Earlier research and legacy compatibility work[/b]
+
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3845317393]Store Perf Tuner[/url]: Compared its approach to shape validation, inventory batching, and repeated shop work.
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3832481577]Performance Fixes[/url]: Compared its approach to load validation, window handling, and inventory layout.
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3834552804]Performance Optimizer[/url]: Compared its approach to drag highlighting, window handling, and drop-position lookups.
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3834616064]Late Game Performance[/url]: Compared box selection, dragging, and placement lookups in large inventories.
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3834518042]Better Merchants[/url]: Target of the older automated restocking catalog cache.
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3833407098]Probably Stolen: Fence Career Expansion[/url]: Target of the older supply-crate item-pool optimization.
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3840873760]Stolen Heat Display[/url]: Target of the older heat display refresh throttling.
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3829415336]Show Item Names[/url]: Target of the older item-name badge refresh throttling.

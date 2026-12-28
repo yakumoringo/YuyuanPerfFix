@@ -1,0 +1,11 @@
+# 本机生成的工坊 VDF（不入库）
+tools/upload_zh.vdf
+tools/upload_en.vdf
+
+# .NET 构建输出
+src/bin/
+src/obj/
+
+# Python 字节码缓存
+__pycache__/
+*.py[cod]

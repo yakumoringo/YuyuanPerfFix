@@ -1,0 +1,11 @@
+0.1.21 · 权限面整改：不再对加载器打补丁
+
+**改：删掉会触发扫描器拒载的观测补丁，改为声明两项不需开发者验证的能力。**
+
+- 游戏侧扫描器把「补丁打在加载器 / 信任列表 / 扫描器类型上」直接判 `loader-target` 硬标记。整改前 17 条硬标记里有 14 条来自这类补丁：模组加载（`LoadModDll`、`Awake`、`LoadModOrder`、`LoadModFromFolder`、`LoadModAssets`）、资产装载（贴图、本地化、音效、PaperBook、文件夹贴图）、信任列表拉取、审计日志，共 13 个补丁类（信任列表那条类与方法双计）。
+- 这些补丁是 0.1.7 / 0.1.8 做启动与读档分段计时用的观测点，性能功能完全不依赖它们，整类删除。
+- 启动时间戳不再调用 `System.Diagnostics.Process`（`process-start` 同属硬标记），改为从补丁装载那一刻起算。
+- `UnpatchAll()` 改为带本补丁 id，不再触发「全量反补丁」硬标记。
+- manifest 补声明两项 **retiring** 能力：`reflection-external`（运行时反射定位引擎类型）与 `dynamic-code`（Harmony 动态生成补丁方法）。按游戏源码 `ModCapability.Retiring`，这两项不需要开发者验证；受验证限制的只有 `files` / `network`，本补丁都不声明。
+- 验收（`_scancheck`，与游戏内同一份扫描器）：整改前 `refused: True` / `hardflags: 17`；整改后 **`refused: False` / `hardflags: 0`**，检出的 `dynamic-code, reflection-external` 已全部在 manifest 声明，`findings` 与整改前 25 项逐条相同（无新增）。
+- 门禁 `python 检查.py` 的 Capabilities 规则同步从「必须为空」改为「合规」：声明受验证限制或未知能力才失败，空声明仍合法。

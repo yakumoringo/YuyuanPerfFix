@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>YuyuanPerfFix</AssemblyName>
+    <LangVersion>9</LangVersion>
+    <Nullable>disable</Nullable>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <NoWarn>CS0436;CS0649;CS0169</NoWarn>
+    <!-- 版本自证：dll 内的 InformationalVersion 直接取自 manifest.xml 的 ModVersion。
+         实机日志首次加载时打印它，就不必再靠 sha 比对才能确认跑的是哪份产物。 -->
+    <ModVersion>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)\..\manifest.xml')), '&lt;ModVersion&gt;([^&lt;]*)&lt;/ModVersion&gt;').Groups[1].Value.Trim())</ModVersion>
+    <InformationalVersion>$(ModVersion)</InformationalVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="_diag_archive/**/*.cs" />
+    <Compile Remove="_archive/**/*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ManagedDllName Include="Assembly-CSharp.dll" />
+    <ManagedDllName Include="0Harmony.dll" />
+    <ManagedDllName Include="Unity.TextMeshPro.dll" />
+    <ManagedDllName Include="UnityEngine.dll" />
+    <ManagedDllName Include="UnityEngine.CoreModule.dll" />
+    <ManagedDllName Include="UnityEngine.UI.dll" />
+    <ManagedDllName Include="UnityEngine.UIModule.dll" />
+    <ManagedDllName Include="UnityEngine.TextRenderingModule.dll" />
+    <ManagedDllName Include="UnityEngine.InputLegacyModule.dll" />
+    <ManagedDllName Include="UnityEngine.JSONSerializeModule.dll" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp"><HintPath>$([System.IO.Path]::Combine('$(ManagedDir)', 'Assembly-CSharp.dll'))</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$([System.IO.Path]::Combine('$(ManagedDir)', '0Harmony.dll'))</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.TextMeshPro"><HintPath>$([System.IO.Path]::Combine('$(ManagedDir)', 'Unity.TextMeshPro.dll'))</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$([System.IO.Path]::Combine('$(ManagedDir)', 'UnityEngine.dll'))</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$([System.IO.Path]::Combine('$(ManagedDir)', 'UnityEngine.CoreModule.dll'))</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UI"><HintPath>$([System.IO.Path]::Combine('$(ManagedDir)', 'UnityEngine.UI.dll'))</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UIModule"><HintPath>$([System.IO.Path]::Combine('$(ManagedDir)', 'UnityEngine.UIModule.dll'))</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.TextRenderingModule"><HintPath>$([System.IO.Path]::Combine('$(ManagedDir)', 'UnityEngine.TextRenderingModule.dll'))</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.InputLegacyModule"><HintPath>$([System.IO.Path]::Combine('$(ManagedDir)', 'UnityEngine.InputLegacyModule.dll'))</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.JSONSerializeModule"><HintPath>$([System.IO.Path]::Combine('$(ManagedDir)', 'UnityEngine.JSONSerializeModule.dll'))</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+  <!-- ManagedDir 必须由构建者在命令行显式传入，不保留任何本机默认路径。 -->
+  <Target Name="ValidateManagedDir" BeforeTargets="ResolveAssemblyReferences;BeforeCompile">
+    <Error Condition="'$(ManagedDir)' == ''" Text="ManagedDir 未设置。请传入游戏 Managed 目录：dotnet build src/PerfDoctor.csproj -c Release -p:ManagedDir=&lt;ManagedDir&gt;" />
+    <Error Condition="'$(ManagedDir)' != '' and !Exists('$(ManagedDir)')" Text="ManagedDir 不存在或不是目录：$(ManagedDir)。请传入包含游戏托管程序集的 Managed 目录。" />
+    <ItemGroup>
+      <MissingManagedDll Include="@(ManagedDllName)" Condition="'$(ManagedDir)' != '' and Exists('$(ManagedDir)') and !Exists('$(ManagedDir)/%(Identity)')" />
+    </ItemGroup>
+    <Error Condition="'@(MissingManagedDll)' != ''" Text="ManagedDir 缺少所需的游戏托管程序集：@(MissingManagedDll->'%(Identity)', ', ')（$(ManagedDir)）。请传入包含全部所需 DLL 的 Managed 目录。" />
+  </Target>
+</Project>
